@@ -1,4 +1,8 @@
-### Question 1 : What is the difference between GET and POST request?
+### Question 1: What is the difference between GET and POST request?
+***
+
+
+
 
 S.No | GET  | POST 
 ---- | ------------ | -----------
@@ -12,4 +16,65 @@ S.No | GET  | POST
 8 | Caching of GET request is possible | Caching of GET request is not possible
 9 | GET request is Idempotent | Post request is not Idempotent
 10 | GET request is safe |  POST request is not safe
-11 | There are multiple ways to send GET request <br/><br/> a) Typing URL to the address bar and enter <br/>b) Clicking any hyperlink <br/>c) Submitting HTML FORM without METHOD attribute <br/>d) Submitting HTML FORM with METHOD attribute value as 'GET' | There is only one way to send POST request <br/><br/>a) Submitting HTML FORM with METHOD attribute value as 'POST'
+11 | There are multiple ways to send GET request <br/><br/>a) Typing URL to the address bar and enter <br/>b) Clicking any hyperlink <br/>c) Submitting HTML FORM without METHOD attribute <br/>d) Submitting HTML FORM with METHOD attribute value as 'GET' | There is only one way to send POST request <br/><br/>a) Submitting HTML FORM with METHOD attribute value as 'POST'
+
+
+### Question 2: What is the difference between ServletConfig and ServletContext ?
+***
+
+### ServletConfig:
+
+1. For every Servlet, web container creates one ServletConfig object.
+2. ServletConfig object will be created at the time of Servlet object creation and destroyed at the time of Servlet object destruction.
+3. Web container handover config object to the Servlet as argument to init() method.
+4. Within the Servlet we can get its config object as follows.
+``` java
+ServletConfig config=getServletConfig();
+
+```
+5. It is not object of ```javax.servlet.ServletConfig```. It is the object of its implementation class provided by Web server vendor.
+6. By using config object,  Servlet can get its configuration information like logical name, initialization parameters etc and used following methods.
+
+``` java
+getServletName()
+getInitParameter()
+getInitParameterNames()
+getServletContext()
+```
+
+***Use cases***:
+
+1. As we know that Driver, Url, Username and Password is required for JDBC connection so we can store these information as follows and use ServletConfig object to get it.
+
+``` xml
+
+<web-app>
+
+  <servlet>
+     <servlet-name></servlet-name>
+     <servlet-class></servlet-class>
+     <init-param>
+        <param-name>driver</param-name>
+        <param-value>oracle.jdbc.driver.OracleDriver</param-value>
+     <init-param>
+     <init-param>
+        <param-name>url</param-name>
+        <param-value>jdbc:oracle:thin:@localhost:1521:xe</param-value>
+     <init-param>
+     <init-param>
+        <param-name>username</param-name>
+        <param-value>system</param-value>
+     <init-param>
+     <init-param>
+        <param-name>password</param-name>
+        <param-value>system</param-value>
+     <init-param>
+  </servlet>
+
+</web-app>
+
+
+```
+
+2. For transferring a request from one Servlet to another Servlet we have to use RequestDispatcher and it needs logical name of Servlet so we can get it using ServletConfig object.
+ 
