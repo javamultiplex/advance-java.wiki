@@ -91,10 +91,18 @@ ServletContext context=config.getServletContext();
 or
 ServletContext=getServletContext();
 ```
-4. It is not an object of javax.servlet.ServletContext. It is an object of its implementation class provided by web server vendor.
+4. It is not an object of ```javax.servlet.ServletContext```. It is an object of its implementation class provided by web server vendor.
 5. On ServletContext object we can call following methods.
 
 ``` java
-
-
+getRequestDispatcher();
+getInitParameter();
+getAttribute();
+setAttribute();
+getServletInfo();
+getResourcePaths();
+getContextPath();
+log();
+getMajorVersion();
+getMinorVersion();
 ```
