@@ -89,7 +89,7 @@ getServletContext()
 ServletConfig config=getServletConfig();
 ServletContext context=config.getServletContext();
 or
-ServletContext=getServletContext();
+ServletContext context=getServletContext();
 ```
 4. It is not an object of ```javax.servlet.ServletContext```. It is an object of its implementation class provided by web server vendor.
 5. On ServletContext object we can call following methods.
@@ -105,4 +105,45 @@ getContextPath();
 log();
 getMajorVersion();
 getMinorVersion();
+```
+
+***Use cases***:
+
+1. As we know that Driver, Url, Username, and Password are required for JDBC connection so we can store this information as follows and use ServletContext object to get it.
+
+``` xml
+
+<web-app>
+
+  <servlet>
+     <servlet-name></servlet-name>
+     <servlet-class></servlet-class>
+  </servlet>
+  <context-param>
+        <param-name>driver</param-name>
+        <param-value>oracle.jdbc.driver.OracleDriver</param-value>
+  <context-param>
+  <context-param>
+        <param-name>url</param-name>
+        <param-value>jdbc:oracle:thin:@localhost:1521:xe</param-value>
+  <context-param>
+  <context-param>
+        <param-name>username</param-name>
+        <param-value>system</param-value>
+  <context-param>
+  <context-param>
+        <param-name>password</param-name>
+        <param-value>system</param-value>
+  <context-param>
+
+</web-app>
+
+
+```
+
+2. For transferring a request from one Servlet to another Servlet we have to use RequestDispatcher. We can get it using ServletContext object.
+
+``` java
+ServletContext context=getServletContext();
+RequestDispatcher dispatcher=context.getRequestDispatcher();
 ```
