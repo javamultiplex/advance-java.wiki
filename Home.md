@@ -83,4 +83,18 @@ getServletContext()
 
 1. For every web application, web container creates one ServletContext object to hold application level configuration information.
 2. context object will be created at the time of application deployment and destroyed at the time of application destruction.
-3. 
+3. Within the Servlet, we can get ServletContext object as follows.
+
+``` java
+ServletConfig config=getServletConfig();
+ServletContext context=config.getServletContext();
+or
+ServletContext=getServletContext();
+```
+4. It is not an object of javax.servlet.ServletContext. It is an object of its implementation class provided by web server vendor.
+5. On ServletContext object we can call following methods.
+
+``` java
+
+
+```
