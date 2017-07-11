@@ -8,7 +8,7 @@ S.No | GET  | POST
 ---- | ------------ | -----------
 1 | We can use GET request to GET information from the server | We can use POST request to POST information to the server
 2 | Usually GET requests are READ-ONLY | Usually POST requests are WRITE or UPDATE operations
-3 | End user provided information will be appended in the URL as part of Query String and send to the server | End user provided information will be encapsulated in the request body and send to the server
+3 | End user provided information will be appended to the URL as part of Query String and send to the server | End user provided information will be encapsulated in the request body and send to the server
 4 | By using GET request we can only send Character data (ASCII) and we can't send Binary data like images, videos | By using POST request we can send both Binary and Character data to the server
 5 | By using GET request we can only send limited amount of information and which is varied from browser to browser | By using POST request we can send huge amount of data to the server
 6 | Security is less and hence we can't send sensitive information like Username, password etc | Security is more and hence we can send sensitive information like username, password etc
@@ -26,7 +26,7 @@ S.No | GET  | POST
 
 1. For every Servlet, web container creates one ServletConfig object.
 2. ServletConfig object will be created at the time of Servlet object creation and destroyed at the time of Servlet object destruction.
-3. Web container handover config object to the Servlet as argument to init() method.
+3. Web container handover config object to the Servlet as the argument to init() method.
 4. Within the Servlet we can get its config object as follows.
 ``` java
 ServletConfig config=getServletConfig();
@@ -44,7 +44,7 @@ getServletContext()
 
 ***Use cases***:
 
-1. As we know that Driver, Url, Username and Password is required for JDBC connection so we can store these information as follows and use ServletConfig object to get it.
+1. As we know that Driver, Url, Username, and Password are required for JDBC connection so we can store this information as follows and use ServletConfig object to get it.
 
 ``` xml
 
@@ -76,5 +76,11 @@ getServletContext()
 
 ```
 
-2. For transferring a request from one Servlet to another Servlet we have to use RequestDispatcher and it needs logical name of Servlet so we can get it using ServletConfig object.
+2. For transferring a request from one Servlet to another Servlet we have to use RequestDispatcher and it needs the logical name of Servlet so we can get it using ServletConfig object.
  
+
+### ServletContext:
+
+1. For every web application, web container creates one ServletContext object to hold application level configuration information.
+2. context object will be created at the time of application deployment and destroyed at the time of application destruction.
+3. 
