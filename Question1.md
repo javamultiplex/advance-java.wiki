@@ -18,7 +18,7 @@ S.No | GET  | POST
 10 | GET request is safe |  POST request is not safe
 11 | There are multiple ways to send GET request <br/><br/>a) Typing URL to the address bar and enter <br/>b) Clicking any hyperlink <br/>c) Submitting HTML FORM without METHOD attribute <br/>d) Submitting HTML FORM with METHOD attribute value as 'GET' | There is only one way to send POST request <br/><br/>a) Submitting HTML FORM with METHOD attribute value as 'POST'
 
-#### References:
+### References:
 
 1. https://www.youtube.com/watch?v=E-Y5CeeYJxU&index=5&list=PLd3UqWTnYXOnQNQEp2X_FoVNXxSCNgGRP
 2. https://www.youtube.com/watch?v=6h4nJI6lfqg&list=PLd3UqWTnYXOnQNQEp2X_FoVNXxSCNgGRP&index=6
