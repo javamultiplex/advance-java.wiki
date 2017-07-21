@@ -27,7 +27,7 @@ class Test {
 <td>
 
 ``` java
-class Test {
+class Test extends java.lang.Object{
 
 	Test() {
 		super();
@@ -52,7 +52,7 @@ public class Test {
 <td>
 
 ``` java
-public class Test {
+public class Test extends java.lang.Object{
 
 	public Test() {
 		super();
@@ -81,7 +81,7 @@ public class Test {
 <td>
 
 ``` java
-public class Test {
+public class Test extends java.lang.Object{
 
 	void Test() {
 
@@ -114,7 +114,7 @@ public class Test {
 <td>
 
 ``` java
-public class Test {
+public class Test extends java.lang.Object{
 
 	public Test(int i) {
 		super();
@@ -145,7 +145,7 @@ public class Test {
 <td>
 
 ``` java
-public class Test {
+public class Test extends java.lang.Object{
 
 	public Test(int i) {
 		super();
@@ -181,7 +181,7 @@ public class Test {
 <td>
 
 ``` java
-public class Test {
+public class Test extends java.lang.Object{
 
 	public Test() {
 		this(10);
@@ -223,7 +223,7 @@ public class Test {
 <td>
 
 ``` java
-public class Test {
+public class Test extends java.lang.Object{
 
 	int x = 10;
 
@@ -272,7 +272,7 @@ public class Test {
 <td>
 
 ``` java
-public class Test {
+public class Test extends java.lang.Object{
 
 	int x = 10;
 
@@ -297,3 +297,56 @@ public class Test {
 </td>
 </tr>
 </table>
+
+**Note:**
+
+1. If our class doesn't extend any other class then compiler will add ```extends java.lang.Object```.
+2. If our class doesn't contain any constructor then compiler will add **default constructor**.
+3. The first line in every constructor should be either **super()** or **this()**. If we are not writing anything then compiler will add *super()*;
+4. If we are accessing any instance member directly inside instance area then compiler will add *this*.
+
+**Example - Convert Given code to Compiler specific code.**
+
+``` java
+
+public class Test {
+
+	int x = 10;
+
+	public void m1() {
+		System.out.println(x);
+	}
+
+	public static void main(String[] args) {
+		Test test = new Test();
+		test.m1();
+	}
+
+}
+
+```
+
+**Compiler Code**
+
+``` java
+
+public class Test extends java.lang.Object {
+
+	int x = 10;
+
+	public Test() {
+		super();
+	}
+
+	public void m1() {
+		System.out.println(this.x);
+	}
+
+	public static void main(String[] args) {
+		Test test = new Test();
+		test.m1();
+	}
+
+}
+
+```
