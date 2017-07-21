@@ -128,3 +128,9 @@ RequestDispatcher dispatcher=context.getRequestDispatcher();
 ```
 
 3. If you want that some information is avaible to all the servlet that is present in the application we can use ```setAttribute()``` and ```getAttribute()``` methods of ServletContext. It is also called context scope.
+
+
+### References:
+
+1. https://www.youtube.com/watch?v=ewFKafeQbw4&index=7&list=PLd3UqWTnYXOnQNQEp2X_FoVNXxSCNgGRP&spfreload=10
+2. https://www.youtube.com/watch?v=-NiaVZYcIgg&index=8&list=PLd3UqWTnYXOnQNQEp2X_FoVNXxSCNgGRP
