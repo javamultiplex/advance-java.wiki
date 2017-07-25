@@ -1,7 +1,17 @@
 ### Question 5: What steps are required for JDBC connectivity?
 ***
 
-#### Step 1: Load Driver implementation into JVM
+### Steps:
+
+1. ### [Load Driver](#load)
+2. ### [Get Connection](#get)
+3. ### [Create Statements](#create)
+4. ### [Execute Statements](#execute)
+5. ### [Read Data](#read)
+
+***
+
+#### <a name="load"></a>Step 1: Load Driver implementation into JVM
 
 *Class.forName("Driver implementation classes");* - ***It loads and register driver implementation class with JVM.***
 
@@ -12,7 +22,7 @@ Class.forName("com.mysql.jdbc.Driver"); //MySQL connectivity
 
 ```
 
-#### Step 2: Get Connection
+#### <a name="get"></a>Step 2: Get Connection
 
 We have 3 ways to get connection from Database.
 
@@ -34,7 +44,7 @@ Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/test",in
 
 ```
 
-#### Step 3: Create Statements
+#### <a name="create"></a>Step 3: Create Statements
 
 We have 3 ways to create statements.
 
@@ -42,7 +52,7 @@ We have 3 ways to create statements.
 2. *PreparedStatement statement=con.prepareStatement("SQL");* - ***We can pass all type of SQL queries here like DDL, DML and DRL***
 3. *CallableStatement statement=con.prepareCall("PL/SQL");*
 
-#### Step 4: Execute Statements
+#### <a name="execute"></a>Step 4: Execute Statements
 
 1. Using Statement
   * *statement.execute(DDL);* - ***It returns boolean value***
@@ -60,6 +70,6 @@ Note:
 * DML - INSERT, UPDATE, DELETE
 * DRL - SELECT
 
-#### Step 5: Read data from database
+#### <a name="read"></a>Step 5: Read data from database
 
 *We use ResultSet interface for reading data from database.*
